@@ -1,0 +1,31 @@
+{
+ "built_at": "2026-11-28T06:39:26.482405+00:00",
+ "status": "READY_LOCAL_DRAFT_ONLY",
+ "files": {
+  "offer_ar.html": {
+   "sha256": "714d8f10be6fb58910ed4efeddab95af771e2e098f44cfe9183175864e6cfb2a",
+   "bytes": 985
+  },
+  "offer_en.html": {
+   "sha256": "dbbc38586d610dcf2b4c8aae3cd473300b2f3550f71e64f27e338464e2b49cfa",
+   "bytes": 978
+  },
+  "poster_logicdrum_ar.html": {
+   "sha256": "afe135d53814bfb4b2fa85b7d129a0a582e18c5c452147ba003161f882998bd7",
+   "bytes": 1803
+  },
+  "poster_logicdrum_en.html": {
+   "sha256": "30d8320ffea7991800e99e601981e8424c7d6a410b3d2ba9434b92e5497bcb67",
+   "bytes": 1644
+  },
+  "poster_nuvorqia_ar.html": {
+   "sha256": "ab450fce17855fb024a41d5d81b2736eeb998d8fe4064196553acf2214efe579",
+   "bytes": 1797
+  },
+  "poster_nuvorqia_en.html": {
+   "sha256": "e25083396860577b9badc080275515e76e3754ac99356f8cb6cf18b219dc7684",
+   "bytes": 1642
+  }
+ },
+ "validation_errors": []
+}
