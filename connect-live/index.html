@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>LogicDrum Connect — live authenticated channel</title>
+<style>body{font-family:system-ui,sans-serif;max-width:42rem;margin:2rem auto;padding:0 1rem;line-height:1.6}
+fieldset{border:1px solid #bbb;margin:1rem 0;padding:1rem}label{display:block;margin:.5rem 0}
+input{width:100%;padding:.4rem;box-sizing:border-box}button{padding:.5rem 1rem;margin:.3rem .3rem .3rem 0}
+#status{background:#f5f5f5;padding:.8rem;white-space:pre-wrap}.warn{border:1px solid #b00;padding:.7rem}</style>
+</head>
+<body>
+<h1>LogicDrum Connect — live channel / قناة حية</h1>
+<p class="warn">Authenticated demonstration on the approved live API. No payment is taken and no client data is sent from this page to a person. / عرض مصادقة على الواجهة الحية المعتمدة؛ لا مدفوعات ولا إرسال لعميل من هذه الصفحة.</p>
+<fieldset><legend>Register / تسجيل</legend>
+<label>Email <input id="r_email" type="email"></label>
+<label>Password <input id="r_pass" type="password" minlength="8"></label>
+<label>Workspace <input id="r_ws"></label>
+<button id="r_btn">Register</button>
+</fieldset>
+<fieldset><legend>Login / دخول</legend>
+<label>Email <input id="l_email" type="email"></label>
+<label>Password <input id="l_pass" type="password"></label>
+<button id="l_btn">Login</button><button id="logout">Logout</button>
+</fieldset>
+<fieldset><legend>Message / رسالة</legend>
+<label>To <input id="m_to"></label>
+<label>Text <input id="m_text" maxlength="2000"></label>
+<button id="m_btn">Send</button><button id="list_btn">List messages</button>
+</fieldset>
+<div id="status">Session: none.</div>
+<script src="connect_live.js"></script>
+<script>
+(function(){
+  var s = document.getElementById('status');
+  function show(label, r){
+    s.textContent = label + '\nHTTP ' + r.status + '\n' + (r.ok ? JSON.stringify(r.data, null, 2) : (r.error || 'failed'));
+  }
+  function sync(){
+    var t = ConnectClient.token();
+    s.textContent = 'Session: ' + (t ? 'active (token held in this browser session only)' : 'none');
+  }
+  document.getElementById('r_btn').onclick = async function(){
+    show('Register', await ConnectClient.register(document.getElementById('r_email').value,
+      document.getElementById('r_pass').value, document.getElementById('r_ws').value)); sync();
+  };
+  document.getElementById('l_btn').onclick = async function(){
+    var r = await ConnectClient.login(document.getElementById('l_email').value,
+      document.getElementById('l_pass').value); show('Login', r); sync();
+  };
+  document.getElementById('logout').onclick = function(){ ConnectClient.logout(); sync(); };
+  document.getElementById('m_btn').onclick = async function(){
+    show('Send message', await ConnectClient.message(document.getElementById('m_to').value,
+      document.getElementById('m_text').value));
+  };
+  document.getElementById('list_btn').onclick = async function(){
+    show('Messages', await ConnectClient.messages());
+  };
+  sync();
+})();
+</script>
+</body>
+</html>
