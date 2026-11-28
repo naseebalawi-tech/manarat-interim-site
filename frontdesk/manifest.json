@@ -1,0 +1,159 @@
+{
+  "task": "AFTERHOURS-BOOKING-V1",
+  "project": "RELEASE-FIVE-20261128 / Global AI Front Desk",
+  "scope": "local-only candidate",
+  "generated_at": "2026-11-27T20:01:00.029358+00:00",
+  "zone_count": 9,
+  "service_count": 3,
+  "language_count": 2,
+  "currency_count": 7,
+  "event_count": 2,
+  "html_count": 29,
+  "files": [
+    {
+      "name": "america-los_angeles__ai-reply.html",
+      "sha256": "95faa788dd5753cd8cfdcaffa295206d6c53e26db310085d634ab82756d52cb8",
+      "bytes": 16129
+    },
+    {
+      "name": "america-los_angeles__dmarc.html",
+      "sha256": "c24d168cd7caefc6b387ce60ca8c3978d1e387e60cedf51eb84a6d490eaadfd6",
+      "bytes": 16100
+    },
+    {
+      "name": "america-los_angeles__recon.html",
+      "sha256": "fac3f3530f36e8d41ecb915ba3c43a8f38d0940f142bf9d1562ff151615a24e2",
+      "bytes": 16090
+    },
+    {
+      "name": "america-new_york__ai-reply.html",
+      "sha256": "072821775e630b892161e981bc01697b27f5692125707583e8263109f325472f",
+      "bytes": 16114
+    },
+    {
+      "name": "america-new_york__dmarc.html",
+      "sha256": "c43e063007833d78348a5d852fbe52c485544250645003df085911c1e6db5164",
+      "bytes": 16085
+    },
+    {
+      "name": "america-new_york__recon.html",
+      "sha256": "ec5f805af86ccb5b921a36d0e5363ac178eca83abe3892b598f7072b42b9b142",
+      "bytes": 16075
+    },
+    {
+      "name": "asia-dubai__ai-reply.html",
+      "sha256": "f77a1076316c4da75067b15826f2b0f3c599ade3a5ca43b8bd6b82dff69d7ca1",
+      "bytes": 17000
+    },
+    {
+      "name": "asia-dubai__dmarc.html",
+      "sha256": "aa5fd06bb8676ae2989e505439629b0708f71e2a21ab3b5ed24db04ecabe7f82",
+      "bytes": 16983
+    },
+    {
+      "name": "asia-dubai__recon.html",
+      "sha256": "78b52995c9ed4ee7ef2943c26f3c42978c1c0e6a2ad34cd7bb155efd499ad0df",
+      "bytes": 16937
+    },
+    {
+      "name": "asia-riyadh__ai-reply.html",
+      "sha256": "b2afbfd563b4e0574eefc90c4fd7ec39d3511140740d0c052f6b4955a5861ff0",
+      "bytes": 17015
+    },
+    {
+      "name": "asia-riyadh__dmarc.html",
+      "sha256": "757630f53dc22c5d264b26c1b7d72b76c8df8f2646af59ea008027eb361a11f1",
+      "bytes": 16998
+    },
+    {
+      "name": "asia-riyadh__recon.html",
+      "sha256": "bf33059465784a176821f84a49075946afa9d6f1ec5fa31f8ee223bc89f15f10",
+      "bytes": 16952
+    },
+    {
+      "name": "asia-singapore__ai-reply.html",
+      "sha256": "3ec9f808a871ce7a85771a9be46f5e2c9fd8c500699e8ac66dfcddd4fe2bc7d8",
+      "bytes": 16110
+    },
+    {
+      "name": "asia-singapore__dmarc.html",
+      "sha256": "4b6d4b558525a1dd3dab10032eb6bf6a1a5dc99ae65e3dbd6f137ef6b1fa96a5",
+      "bytes": 16081
+    },
+    {
+      "name": "asia-singapore__recon.html",
+      "sha256": "039a12ce0bda0a59265e84f3e2253c7f52085daed73110af06bfece6c7a35ed4",
+      "bytes": 16071
+    },
+    {
+      "name": "australia-sydney__ai-reply.html",
+      "sha256": "f0ab03d8717d2505fd0bab928bed732ddeed4b11819021402a5fa4cf7808eea5",
+      "bytes": 16110
+    },
+    {
+      "name": "australia-sydney__dmarc.html",
+      "sha256": "abe882937a49349bde94545b20c38708cde20991f10a4b4f0dd6db24eeb229c6",
+      "bytes": 16081
+    },
+    {
+      "name": "australia-sydney__recon.html",
+      "sha256": "571d938e68ceb5d6e209a51e6c571ea6d9bee1a1cc348bb0fc2d67c737c2ebd2",
+      "bytes": 16071
+    },
+    {
+      "name": "europe-berlin__ai-reply.html",
+      "sha256": "b96f4a53c3b0ef2faf2eefa10689c7fae0d61d639c6785616fe3285df4329978",
+      "bytes": 16101
+    },
+    {
+      "name": "europe-berlin__dmarc.html",
+      "sha256": "f0b58fc3070e595d299d07d245a6e5031b7c95945e2c07f0692b21fd545c7f0b",
+      "bytes": 16072
+    },
+    {
+      "name": "europe-berlin__recon.html",
+      "sha256": "500ea56b2da07c71089610b48ee42857f38cead5ffdbe568a93ebdec3645dabd",
+      "bytes": 16062
+    },
+    {
+      "name": "europe-london__ai-reply.html",
+      "sha256": "e4b19ce92b36a9b2121da91f2a47496dd0784012d8e854dd6f2c9cff793aa68a",
+      "bytes": 16101
+    },
+    {
+      "name": "europe-london__dmarc.html",
+      "sha256": "c0c0c0ee0339f9d118502f7a2b3b9500e580fe0eb45df2ac42bfd4cc64ca2d9b",
+      "bytes": 16072
+    },
+    {
+      "name": "europe-london__recon.html",
+      "sha256": "36b5087f5e39d47d0cfede1e63a39b3c94832bf3ced9d69b3592dde93078a346",
+      "bytes": 16062
+    },
+    {
+      "name": "event_calendar.html",
+      "sha256": "e4ef7e0cb149548400e80edf357b2ddaa4ecc56dc0b29a396a0a2ce29706c6bf",
+      "bytes": 1649
+    },
+    {
+      "name": "index.html",
+      "sha256": "80fac99b34859ddcb8989f9248595346a02903e3ed0cfe2a242bf10f97510dfc",
+      "bytes": 4710
+    },
+    {
+      "name": "utc__ai-reply.html",
+      "sha256": "309b4d10477d71d3015a389452a990489a6d6c8a0e5234972a8e5b3d55dc440d",
+      "bytes": 16065
+    },
+    {
+      "name": "utc__dmarc.html",
+      "sha256": "dbae13d3c2941ab9fd764f42e10f064a08e4afd0ee790545f90dcb88ee6425ce",
+      "bytes": 16036
+    },
+    {
+      "name": "utc__recon.html",
+      "sha256": "475f5cdb2c2ef775300f08ca12152d3fbee6b0f2e110b7ce040248bfb44eeb81",
+      "bytes": 16026
+    }
+  ]
+}
