@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NUVORQIA DMARC — London (Europe/London)</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Tahoma,Arial,sans-serif;max-width:44rem;margin:2rem auto;padding:0 1rem;line-height:1.6;overflow-wrap:anywhere}
+.eyebrow{font-size:.85rem;letter-spacing:.04em;opacity:.72}
+.card{border:1px solid #ccc;border-radius:.6rem;padding:1rem;margin:1rem 0}
+label{display:block;margin:.75rem 0 .25rem;font-weight:600}
+select,input,button{font:inherit;padding:.5rem;max-width:100%}
+button{cursor:pointer;margin-top:1rem}
+.note{background:#f6f6f6;border-left:3px solid #999;padding:.75rem}
+code{font-size:.95em}
+.langbar{display:flex;gap:.5rem;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<p class="eyebrow"><span data-i18n="eyebrow">AFTERHOURS-BOOKING-V1 — local draft</span></p>
+<h1><span data-i18n="h1">Prepare a booking request for your time zone</span></h1>
+<p><span data-i18n="intro">This page covers one service: NUVORQIA DMARC. One service per page. No offer is mixed with another offer. Local prototype only. Nothing is sent, stored online, or confirmed until a human reviews it.</span></p>
+<div class="card langbar">
+  <span><strong><span data-i18n="language_label">Language</span>:</strong></span>
+  <button type="button" onclick="setLang('en')">English</button>
+  <button type="button" onclick="setLang('ar')">العربية</button>
+</div>
+<div class="card">
+  <p><strong><span data-i18n="zone_label">Time zone</span>:</strong> <code>Europe/London</code></p>
+  <p><strong><span data-i18n="local_time_label">Current local time</span>:</strong> <span id="local-clock">--:--</span></p>
+  <p><strong><span data-i18n="status_label">Local status</span>:</strong> <span id="local-status">Within the local review window (still needs human review).</span></p>
+  <p><span data-i18n="window">Local morning window shown in your browser time zone.</span></p>
+  <h2><span data-i18n="slots_label">Proposed slots (not confirmed)</span></h2>
+  <label for="slot-date"><span data-i18n="date_label">Date</span></label>
+  <select id="slot-date"></select>
+  <label for="slot-time"><span data-i18n="time_label">Time</span></label>
+  <select id="slot-time"></select>
+  <label for="visitor-name"><span data-i18n="name_label">Name (optional)</span></label>
+  <input id="visitor-name" type="text" data-i18n-placeholder="name_placeholder" placeholder="Name" maxlength="80">
+  <label for="currency"><span data-i18n="currency_label">Currency (display only)</span></label>
+  <select id="currency"></select>
+  <p class="note"><span data-i18n="currency_note">No price is quoted. Currency is a display preference only.</span></p>
+  <button type="button" onclick="downloadIcs()"><span data-i18n="download">Download booking request (.ics)</span></button>
+  <button type="button" onclick="downloadJson()"><span data-i18n="download_json">Download request file (.json)</span></button>
+  <noscript><p class="note"><span data-i18n="noscript">Slot selection requires local JavaScript. No external service is contacted.</span></p></noscript>
+</div>
+<div class="card">
+  <h2><span data-i18n="reply_title">After-hours draft — not sent</span></h2>
+  <p id="reply-box" class="note"></p>
+</div>
+<div class="card">
+  <h2><span data-i18n="calendar_title">Campaign calendar</span></h2>
+  <p><span data-i18n="calendar_note">Local calendar entries only. No offer is confirmed and no price is quoted.</span></p>
+  <ul id="events-list"></ul>
+</div>
+<div class="card">
+  <h2><span data-i18n="privacy_title">Local privacy notice</span></h2>
+  <p class="note"><span data-i18n="privacy">This page sends nothing. Any name you type stays in your browser until you download a file. If an operator later records a request, it is kept only in the local JSON store you choose; no online storage, tracking, or client contact occurs.</span></p>
+  <p><span data-i18n="lock_note">Double-booking prevention is enforced in the local toolchain by an atomic reservation lock in booking_core.reserve_slot. This static page only prepares a request.</span></p>
+</div>
+<p class="note"><span data-i18n="footer">No sending, no payment, no account link, and no response-time promise.</span></p>
+<script>
+const CFG = {"ZONE": "Europe/London", "LANG": "en", "LANG_DEFAULT": "en", "SERVICE": "dmarc", "SERVICE_LABEL": "NUVORQIA DMARC", "SERVICE_LABELS": {"en": "NUVORQIA DMARC", "ar": "NUVORQIA لحماية النطاق"}, "AUTO_REPLY": "Thanks for your message. This is a local after-hours draft, not a sent message. A booking request for NUVORQIA DMARC in London can be prepared from the page for your time zone. This text makes no response-time or price claim.", "SLOTS": ["09:00", "10:30"], "CURRENCIES": [{"code": "AED", "en": "UAE dirham", "ar": "درهم إماراتي"}, {"code": "SAR", "en": "Saudi riyal", "ar": "ريال سعودي"}, {"code": "USD", "en": "US dollar", "ar": "دولار أمريكي"}, {"code": "EUR", "en": "Euro", "ar": "يورو"}, {"code": "GBP", "en": "Pound sterling", "ar": "جنيه إسترليني"}, {"code": "SGD", "en": "Singapore dollar", "ar": "دولار سنغافوري"}, {"code": "AUD", "en": "Australian dollar", "ar": "دولار أسترالي"}], "DEFAULT_CURRENCY": "GBP", "EVENTS": [{"id": "christmas-2026", "date": "2026-12-25", "en": "Christmas campaign", "ar": "حملة عيد الميلاد"}, {"id": "new-year-2027", "date": "2027-01-01", "en": "New Year campaign", "ar": "حملة رأس السنة"}], "UI": {"en": {"eyebrow": "AFTERHOURS-BOOKING-V1 — local draft", "h1": "Prepare a booking request for your time zone", "intro": "This page covers one service: NUVORQIA DMARC. One service per page. No offer is mixed with another offer. Local prototype only. Nothing is sent, stored online, or confirmed until a human reviews it.", "zone_label": "Time zone", "local_time_label": "Current local time", "window": "Local morning window shown in your browser time zone.", "slots_label": "Proposed slots (not confirmed)", "date_label": "Date", "time_label": "Time", "name_label": "Name (optional)", "name_placeholder": "Name", "currency_label": "Currency (display only)", "currency_note": "No price is quoted. Currency is a display preference only.", "language_label": "Language", "download": "Download booking request (.ics)", "download_json": "Download request file (.json)", "reply_title": "After-hours draft — not sent", "noscript": "Slot selection requires local JavaScript. No external service is contacted.", "footer": "No sending, no payment, no account link, and no response-time promise.", "privacy_title": "Local privacy notice", "privacy": "This page sends nothing. Any name you type stays in your browser until you download a file. If an operator later records a request, it is kept only in the local JSON store you choose; no online storage, tracking, or client contact occurs.", "calendar_title": "Campaign calendar", "calendar_note": "Local calendar entries only. No offer is confirmed and no price is quoted.", "lock_note": "Double-booking prevention is enforced in the local toolchain by an atomic reservation lock in booking_core.reserve_slot. This static page only prepares a request.", "status_label": "Local status", "status_open": "Within the local review window (still needs human review).", "status_after": "After-hours request (needs human review)."}, "ar": {"eyebrow": "AFTERHOURS-BOOKING-V1 — مسودة محلية", "h1": "احجز طلباً لوقت مناسب لمنطقتك الزمنية", "intro": "هذه الصفحة مخصصة لخدمة واحدة: NUVORQIA لحماية النطاق. خدمة واحدة لكل صفحة. لا تُمزج أي خدمة بأخرى. نموذج محلي فقط. لا يُرسل أو يُخزّن على الإنترنت أو يُؤكَّد أي شيء قبل مراجعة بشرية.", "zone_label": "المنطقة الزمنية", "local_time_label": "الوقت المحلي الآن", "window": "نافذة صباحية محلية تظهر حسب منطقتك الزمنية في المتصفح.", "slots_label": "الأوقات المقترحة (غير مؤكدة)", "date_label": "التاريخ", "time_label": "الوقت", "name_label": "الاسم (اختياري)", "name_placeholder": "الاسم", "currency_label": "العملة (للعرض فقط)", "currency_note": "لا يُذكر أي سعر. العملة مجرد تفضيل للعرض.", "language_label": "اللغة", "download": "تنزيل طلب الحجز (.ics)", "download_json": "تنزيل ملف الطلب (.json)", "reply_title": "مسودة رد تلقائي لخارج ساعات العمل — لم تُرسل", "noscript": "يتطلب اختيار الوقت تشغيل JavaScript محلياً. لا يتم الاتصال بأي خدمة خارجية.", "footer": "لا يوجد إرسال، ولا دفع، ولا رابط حساب، ولا وعد بمدة الرد.", "privacy_title": "إشعار الخصوصية المحلي", "privacy": "لا تُرسل هذه الصفحة أي شيء. يبقى أي اسم تكتبه في متصفحك حتى تنزّل ملفاً. إذا سجّل مشغّل لاحقاً طلباً، يُحفظ فقط في مخزن JSON المحلي الذي تختاره؛ لا تخزين على الإنترنت ولا تتبّع ولا تواصل مع عملاء.", "calendar_title": "تقويم الحملات", "calendar_note": "إدخالات تقويم محلية فقط. لا يُؤكَّد أي عرض ولا يُذكر أي سعر.", "lock_note": "منع الحجز المزدوج مطبَّق في الأدوات المحلية عبر قفل حجز ذري في booking_core.reserve_slot. هذه الصفحة الثابتة تُجهّز طلباً فقط.", "status_label": "الحالة المحلية", "status_open": "ضمن نافذة المراجعة المحلية (يحتاج إلى مراجعة بشرية).", "status_after": "طلب خارج ساعات العمل (يحتاج إلى مراجعة بشرية)."}}, "REVIEW_START": 9, "REVIEW_END": 17};
+function partMap(date) {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: CFG.ZONE, year: 'numeric', month: '2-digit', day: '2-digit'
+  }).formatToParts(date);
+  return Object.fromEntries(parts.map(p => [p.type, p.value]));
+}
+function todayInZone() {
+  const p = partMap(new Date());
+  return new Date(Date.UTC(Number(p.year), Number(p.month) - 1, Number(p.day)));
+}
+function pad(n) { return String(n).padStart(2, '0'); }
+function isoDate(d) { return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()); }
+function nextWeekdays(count) {
+  const out = [];
+  const cur = todayInZone();
+  while (out.length < count) {
+    const day = cur.getUTCDay();
+    if (day !== 0 && day !== 6) out.push(isoDate(cur));
+    cur.setUTCDate(cur.getUTCDate() + 1);
+  }
+  return out;
+}
+function currentHour() {
+  const p = new Intl.DateTimeFormat('en-GB', {
+    timeZone: CFG.ZONE, hour: '2-digit', hourCycle: 'h23'
+  }).formatToParts(new Date());
+  const h = p.find(x => x.type === 'hour');
+  return h ? Number(h.value) : 0;
+}
+function isAfterHours() {
+  const h = currentHour();
+  return h < CFG.REVIEW_START || h >= CFG.REVIEW_END;
+}
+function localClock() {
+  return new Intl.DateTimeFormat(CFG.LANG === 'ar' ? 'ar-AE' : 'en-GB', {
+    timeZone: CFG.ZONE, hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+  }).format(new Date());
+}
+function escapeIcs(s) {
+  return String(s).replace(/[\\;,]/g, c => '\\' + c).replace(/\r?\n/g, '\\n');
+}
+function setLang(lang) {
+  if (!CFG.UI[lang]) lang = 'en';
+  CFG.LANG = lang;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  for (const el of document.querySelectorAll('[data-i18n]')) {
+    const key = el.getAttribute('data-i18n');
+    if (CFG.UI[lang][key]) el.textContent = CFG.UI[lang][key];
+  }
+  for (const el of document.querySelectorAll('[data-i18n-placeholder]')) {
+    const key = el.getAttribute('data-i18n-placeholder');
+    if (CFG.UI[lang][key]) el.placeholder = CFG.UI[lang][key];
+  }
+  const cur = document.getElementById('currency');
+  cur.innerHTML = '';
+  for (const c of CFG.CURRENCIES) {
+    const o = document.createElement('option');
+    o.value = c.code; o.textContent = c.code + ' — ' + c[lang]; cur.appendChild(o);
+  }
+  cur.value = CFG.DEFAULT_CURRENCY;
+  document.getElementById('local-clock').textContent = localClock();
+  updateStatus();
+  fillEvents();
+}
+function updateStatus() {
+  const after = isAfterHours();
+  const el = document.getElementById('local-status');
+  el.textContent = CFG.UI[CFG.LANG][after ? 'status_after' : 'status_open'];
+  const reply = document.getElementById('reply-box');
+  reply.textContent = after ? CFG.AUTO_REPLY : '';
+}
+function fillEvents() {
+  const ul = document.getElementById('events-list');
+  ul.innerHTML = '';
+  for (const ev of CFG.EVENTS) {
+    const li = document.createElement('li');
+    li.textContent = ev.date + ' — ' + ev[CFG.LANG]; ul.appendChild(li);
+  }
+}
+function fillDates() {
+  const sel = document.getElementById('slot-date');
+  sel.innerHTML = '';
+  for (const d of nextWeekdays(5)) {
+    const o = document.createElement('option');
+    o.value = d; o.textContent = d; sel.appendChild(o);
+  }
+  const times = document.getElementById('slot-time');
+  times.innerHTML = '';
+  for (const t of CFG.SLOTS) {
+    const o = document.createElement('option');
+    o.value = t; o.textContent = t; times.appendChild(o);
+  }
+  setLang(CFG.LANG_DEFAULT);
+}
+function requestFields() {
+  return {
+    zone: CFG.ZONE,
+    service: CFG.SERVICE,
+    date: document.getElementById('slot-date').value,
+    time: document.getElementById('slot-time').value,
+    name: (document.getElementById('visitor-name').value || '').trim().slice(0, 80),
+    currency: document.getElementById('currency').value,
+    lang: CFG.LANG,
+    after_hours: isAfterHours(),
+    generated_at: new Date().toISOString(),
+    status: 'local_request_not_confirmed'
+  };
+}
+function downloadIcs() {
+  const f = requestFields();
+  if (!f.date || !f.time) return;
+  const [y, m, d] = f.date.split('-').map(Number);
+  const [hh, mm] = f.time.split(':').map(Number);
+  const start = y + pad(m) + pad(d) + 'T' + pad(hh) + pad(mm) + '00';
+  const endH = hh + (mm + 30 >= 60 ? 1 : 0);
+  const endM = (mm + 30) % 60;
+  const end = y + pad(m) + pad(d) + 'T' + pad(endH) + pad(endM) + '00';
+  const stamp = f.generated_at.replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const summary = CFG.SERVICE_LABELS[f.lang] + ' (' + CFG.ZONE + ')';
+  const description = 'Local prototype request only. Not sent and not confirmed. Name: ' +
+    f.name + '. Currency display: ' + f.currency + ' (no price quoted).';
+  const lines = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0',
+    'PRODID:-//Muneeb local prototype//AFTERHOURS-BOOKING-V1//EN',
+    'BEGIN:VEVENT',
+    'UID:' + f.date + '-' + f.time.replace(':', '') + '-' + CFG.SERVICE + '-' + CFG.ZONE.replace('/', '-') + '@local.invalid',
+    'DTSTAMP:' + stamp, 'DTSTART:' + start, 'DTEND:' + end,
+    'SUMMARY:' + escapeIcs(summary),
+    'DESCRIPTION:' + escapeIcs(description),
+    'END:VEVENT', 'END:VCALENDAR'
+  ];
+  const blob = new Blob([lines.join('\r\n') + '\r\n'], {type: 'text/calendar;charset=utf-8'});
+  saveBlob(blob, CFG.ZONE.replace(/\//g, '-') + '-' + CFG.SERVICE + '-' + f.date + '-' + f.time.replace(':', '') + '.ics');
+}
+function downloadJson() {
+  const f = requestFields();
+  if (!f.date || !f.time) return;
+  const blob = new Blob([JSON.stringify(f, null, 2) + '\n'], {type: 'application/json;charset=utf-8'});
+  saveBlob(blob, CFG.ZONE.replace(/\//g, '-') + '-' + CFG.SERVICE + '-' + f.date + '-' + f.time.replace(':', '') + '.json');
+}
+function saveBlob(blob, filename) {
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = filename;
+  document.body.appendChild(link); link.click(); link.remove();
+  URL.revokeObjectURL(link.href);
+}
+document.addEventListener('DOMContentLoaded', fillDates);
+</script>
+</body>
+</html>
