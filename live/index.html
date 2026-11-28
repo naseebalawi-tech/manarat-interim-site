@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Front Desk — live request (endpoint-gated)</title>
+<style>body{font-family:system-ui,sans-serif;max-width:38rem;margin:2rem auto;padding:0 1rem}
+label{display:block;margin:.7rem 0}input,select{padding:.4rem;width:100%;box-sizing:border-box}
+button{padding:.6rem 1rem}#status{margin-top:1rem;padding:.7rem;background:#f4f4f4}
+.warn{border:1px solid #b00;padding:.7rem}</style>
+</head>
+<body>
+<h1>After-hours request / طلب خارج الدوام</h1>
+<p class="warn" id="gate">Checking configuration…</p>
+<form id="form">
+<label>Time zone <select id="zone"><option>Asia/Dubai</option><option>Europe/London</option><option>America/New_York</option></select></label>
+<label>Date <input id="date" type="date" required></label>
+<label>Slot <select id="time"><option>09:00</option><option>10:30</option></select></label>
+<label>Name <input id="name" maxlength="120"></label>
+<label>Language <select id="lang"><option value="en">English</option><option value="ar">العربية</option></select></label>
+<button type="submit">Send request</button>
+</form>
+<div id="status">No request sent yet.</div>
+<script src="config.js"></script>
+<script src="booking_client.js"></script>
+<script>
+(function(){
+  var gate = document.getElementById('gate');
+  var endpoint = FrontDeskClient.endpoint();
+  gate.textContent = endpoint
+    ? 'Live endpoint configured. Requests go to the approved booking server.'
+    : 'Local demo only: no endpoint is configured, so this form sends nothing.';
+  document.getElementById('form').addEventListener('submit', async function(e){
+    e.preventDefault();
+    var status = document.getElementById('status');
+    var result = await FrontDeskClient.submitBooking({
+      zone: document.getElementById('zone').value,
+      service: 'ai-reply',
+      date: document.getElementById('date').value,
+      time: document.getElementById('time').value,
+      name: document.getElementById('name').value,
+      lang: document.getElementById('lang').value
+    });
+    if (result.mode === 'local_demo') status.textContent = 'Local demo only — nothing was sent.';
+    else if (result.ok) status.textContent = 'Request recorded: ' + (result.data.id || result.data.request_id || 'accepted');
+    else status.textContent = 'Request not recorded (' + result.status + '): ' + result.error;
+  });
+})();
+</script>
+</body>
+</html>
