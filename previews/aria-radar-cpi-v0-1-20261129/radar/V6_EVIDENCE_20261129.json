@@ -14,14 +14,14 @@
   "authority": "Owner chat directive 2026-11-29: \"موافق صديقي اعمل للاخر -مايحتاج تاخذ الاذن-اريد شي احترافي\". Chat-directed local implementation, not an eligible #121 task assignment; no @SONNET-ACK claimed.",
   "backup": {
     "ledger_before": "41f8c35b5bcd117697a44049976273be5a3299b801b1a7c09d4328ba5afe0406",
-    "path": "C:\\Users\\nasee\\OneDrive\\Documents\\Default Project\\backups\\CPI_V6_LOCAL_PRE_20261129T110355Z\\MANIFEST.json",
+    "path": "REPO_ROOT/backups\\CPI_V6_LOCAL_PRE_20261129T110355Z\\MANIFEST.json",
     "pre_state_copies": {
       "README.md": {
-        "path": "C:\\Users\\nasee\\OneDrive\\Documents\\Default Project\\backups\\CPI_V6_LOCAL_PRE_20261129T110355Z\\README.md.pre_cpi_v6",
+        "path": "REPO_ROOT/backups\\CPI_V6_LOCAL_PRE_20261129T110355Z\\README.md.pre_cpi_v6",
         "sha256": "5e8de921fe0e2875a041185404acfde51bac67f31afd909a922c06ec857c63ad"
       },
       "STATUS.md": {
-        "path": "C:\\Users\\nasee\\OneDrive\\Documents\\Default Project\\backups\\CPI_V6_LOCAL_PRE_20261129T110355Z\\STATUS.md.pre_cpi_v6",
+        "path": "REPO_ROOT/backups\\CPI_V6_LOCAL_PRE_20261129T110355Z\\STATUS.md.pre_cpi_v6",
         "sha256": "00d4d591525719bd38a2088fb6899d46cc1be28181ff8334fbc8434a91e32d29"
       }
     },
