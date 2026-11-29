@@ -27,8 +27,8 @@ From the extracted bundle root, with the same 20 entries (all packaged files exc
 ```python
 import pathlib, zipfile
 root = pathlib.Path('.')
-paths = sorted(
-    p for p in root.rglob('*')
+rels = sorted(
+    p.relative_to(root).as_posix() for p in root.rglob('*')
     if p.is_file() and p.name not in {
         'CPI_V6_REVIEW_BUNDLE_20261129.zip',
         'RADAR_CPI_REVIEW_MANIFEST.json',
@@ -36,8 +36,8 @@ paths = sorted(
 )
 with zipfile.ZipFile('CPI_V6_REVIEW_BUNDLE_20261129.zip', 'w',
                      compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
-    for path in paths:
-        rel = path.relative_to(root).as_posix()
+    for rel in rels:
+        path = root / rel
         info = zipfile.ZipInfo(rel, date_time=(1980, 1, 1, 0, 0, 0))
         info.compress_type = zipfile.ZIP_DEFLATED
         info.create_system = 3
