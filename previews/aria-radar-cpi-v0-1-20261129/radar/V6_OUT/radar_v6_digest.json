@@ -1,0 +1,613 @@
+{
+  "bare_domain_policy": "Bare domains are not proof and are rejected as signal URLs.",
+  "client_contact": "NONE",
+  "component": "Global Opportunity Radar / Corporate Pain Index",
+  "confidence_policy": "high = >=2 distinct sources AND >=1 strong source AND all signals <=45 days old; medium = >=1 strong source OR >=2 distinct sources; low = otherwise.",
+  "contact_policy": "no_contact=true and contact_authorization=NOT_GRANTED for every row.",
+  "cpi_version": "CPI-v0.1",
+  "freshness_floor": 0.2,
+  "freshness_window_days": 45.0,
+  "gate_policy": "CPI>=80 AND confidence=high => HIGH_PRIORITY_REVIEW_ONLY; CPI>=80 with any other confidence => mandatory MONITOR_VERIFY downgrade; 60-79 => QUALIFY_FURTHER; 40-59 => MONITOR; <40 => LOW_PRIORITY; non-saleable problem => NO_FIT. Score never grants contact permission.",
+  "live_connector": "NOT_PRESENT",
+  "mode": "LOCAL_SYNTHETIC_SEED_ONLY",
+  "outreach": "NOT_SENT",
+  "project": "RELEASE-FIVE-20261128",
+  "receipt_note": "Seed URLs and content_sha256 values are synthetic placeholders; no URL was fetched and no receipt was produced in this environment.",
+  "rows": [
+    {
+      "business_impact_score": 24.94,
+      "classification": "MONITOR_VERIFY",
+      "component_scores": {
+        "budget_signals": 8.31,
+        "complaint_frequency": 16.63,
+        "decisionmaker_access": 8.31,
+        "financial_operational_impact": 16.63,
+        "severity": 20.78,
+        "solution_fit": 12.47
+      },
+      "confidence": {
+        "confidence": "low",
+        "distinct_sources": 1,
+        "fresh": true,
+        "max_signal_age_days": 1,
+        "source_ids": [
+          "manual_review"
+        ],
+        "strong_source_present": false
+      },
+      "contact_authorization": "NOT_GRANTED",
+      "cpi": 83.13,
+      "cpi_version": "CPI-v0.1",
+      "entity_id": "synth-downgrade-case",
+      "evidence": [
+        {
+          "adjusted_value": 0.831319,
+          "age_days": 1,
+          "component": "severity",
+          "content_sha256": "000000000000000000000000000000000000000000000000000000000000000d",
+          "fetched_at": "2026-11-27T00:00:00Z",
+          "raw_value": 10,
+          "reliability": 0.85,
+          "signal_id": "sig-013",
+          "signal_type": "complaint",
+          "source_class": "weak",
+          "source_id": "manual_review",
+          "url": "https://review.synthetic.invalid/downgrade/complaint"
+        },
+        {
+          "adjusted_value": 0.831319,
+          "age_days": 1,
+          "component": "complaint_frequency",
+          "content_sha256": "000000000000000000000000000000000000000000000000000000000000000e",
+          "fetched_at": "2026-11-27T00:00:00Z",
+          "raw_value": 50,
+          "reliability": 0.85,
+          "signal_id": "sig-014",
+          "signal_type": "trend_delta",
+          "source_class": "weak",
+          "source_id": "manual_review",
+          "url": "https://review.synthetic.invalid/downgrade/trend"
+        },
+        {
+          "adjusted_value": 0.831319,
+          "age_days": 1,
+          "component": "financial_operational_impact",
+          "content_sha256": "000000000000000000000000000000000000000000000000000000000000000f",
+          "fetched_at": "2026-11-27T00:00:00Z",
+          "raw_value": 3,
+          "reliability": 0.85,
+          "signal_id": "sig-015",
+          "signal_type": "risk_factor",
+          "source_class": "weak",
+          "source_id": "manual_review",
+          "url": "https://review.synthetic.invalid/downgrade/risk"
+        },
+        {
+          "adjusted_value": 0.831319,
+          "age_days": 1,
+          "component": "solution_fit",
+          "content_sha256": "0000000000000000000000000000000000000000000000000000000000000010",
+          "fetched_at": "2026-11-27T00:00:00Z",
+          "raw_value": 1,
+          "reliability": 0.85,
+          "signal_id": "sig-016",
+          "signal_type": "capability_fit",
+          "source_class": "weak",
+          "source_id": "manual_review",
+          "url": "https://review.synthetic.invalid/downgrade/fit"
+        },
+        {
+          "adjusted_value": 0.831319,
+          "age_days": 1,
+          "component": "decisionmaker_access",
+          "content_sha256": "0000000000000000000000000000000000000000000000000000000000000011",
+          "fetched_at": "2026-11-27T00:00:00Z",
+          "raw_value": 1,
+          "reliability": 0.85,
+          "signal_id": "sig-017",
+          "signal_type": "decision_access",
+          "source_class": "weak",
+          "source_id": "manual_review",
+          "url": "https://review.synthetic.invalid/downgrade/access"
+        },
+        {
+          "adjusted_value": 0.831319,
+          "age_days": 1,
+          "component": "budget_signals",
+          "content_sha256": "0000000000000000000000000000000000000000000000000000000000000012",
+          "fetched_at": "2026-11-27T00:00:00Z",
+          "raw_value": 2,
+          "reliability": 0.85,
+          "signal_id": "sig-018",
+          "signal_type": "hiring",
+          "source_class": "weak",
+          "source_id": "manual_review",
+          "url": "https://review.synthetic.invalid/downgrade/hiring"
+        }
+      ],
+      "evidence_count": 6,
+      "exclusion_reason": "Exclude when the company already operates a proven automated reception route.",
+      "next_step": "owner_review_only",
+      "no_contact": true,
+      "pain_score": 37.41,
+      "problem_id": "AFTER_HOURS_ENQUIRY",
+      "readiness_score": 20.78,
+      "row_sha256": "6d07aa9688dd333e9b4362376cfbf65ced1519047444b86b1e84cc3a359366b7",
+      "saleable": true,
+      "scoring_rule": "component = weight * max(adjusted signals); cpi = sum(components)",
+      "solution_id": "front_desk",
+      "solution_label": "Global AI Front Desk",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "business_impact_score": 26.78,
+      "classification": "HIGH_PRIORITY_REVIEW_ONLY",
+      "component_scores": {
+        "budget_signals": 8.61,
+        "complaint_frequency": 11.48,
+        "decisionmaker_access": 7.82,
+        "financial_operational_impact": 18.17,
+        "severity": 22.72,
+        "solution_fit": 11.74
+      },
+      "confidence": {
+        "confidence": "high",
+        "distinct_sources": 5,
+        "fresh": true,
+        "max_signal_age_days": 2,
+        "source_ids": [
+          "edgar",
+          "gdelt",
+          "jobs",
+          "manual_review",
+          "play"
+        ],
+        "strong_source_present": true
+      },
+      "contact_authorization": "NOT_GRANTED",
+      "cpi": 80.54,
+      "cpi_version": "CPI-v0.1",
+      "entity_id": "synth-example-co",
+      "evidence": [
+        {
+          "adjusted_value": 0.908702,
+          "age_days": 2,
+          "component": "severity",
+          "content_sha256": "0000000000000000000000000000000000000000000000000000000000000001",
+          "fetched_at": "2026-11-27T00:00:00Z",
+          "raw_value": 12,
+          "reliability": 0.95,
+          "signal_id": "sig-001",
+          "signal_type": "complaint",
+          "source_class": "strong",
+          "source_id": "play",
+          "url": "https://reviews.synthetic.invalid/play/example-co/after-hours"
+        },
+        {
+          "adjusted_value": 0.573917,
+          "age_days": 2,
+          "component": "complaint_frequency",
+          "content_sha256": "0000000000000000000000000000000000000000000000000000000000000002",
+          "fetched_at": "2026-11-27T00:00:00Z",
+          "raw_value": 60,
+          "reliability": 0.6,
+          "signal_id": "sig-002",
+          "signal_type": "trend_delta",
+          "source_class": "weak",
+          "source_id": "gdelt",
+          "url": "https://gdelt.synthetic.invalid/example-co/booking-interest"
+        },
+        {
+          "adjusted_value": 0.860876,
+          "age_days": 2,
+          "component": "budget_signals",
+          "content_sha256": "0000000000000000000000000000000000000000000000000000000000000003",
+          "fetched_at": "2026-11-27T00:00:00Z",
+          "raw_value": 3,
+          "reliability": 0.9,
+          "signal_id": "sig-003",
+          "signal_type": "hiring",
+          "source_class": "strong",
+          "source_id": "jobs",
+          "url": "https://jobs.synthetic.invalid/example-co/operations-support"
+        },
+        {
+          "adjusted_value": 0.908702,
+          "age_days": 2,
+          "component": "financial_operational_impact",
+          "content_sha256": "0000000000000000000000000000000000000000000000000000000000000004",
+          "fetched_at": "2026-11-27T00:00:00Z",
+          "raw_value": 5,
+          "reliability": 0.95,
+          "signal_id": "sig-004",
+          "signal_type": "risk_factor",
+          "source_class": "strong",
+          "source_id": "edgar",
+          "url": "https://filings.synthetic.invalid/edgar/example-co/risk-factors"
+        },
+        {
+          "adjusted_value": 0.782418,
+          "age_days": 1,
+          "component": "solution_fit",
+          "content_sha256": "0000000000000000000000000000000000000000000000000000000000000005",
+          "fetched_at": "2026-11-27T00:00:00Z",
+          "raw_value": 1,
+          "reliability": 0.8,
+          "signal_id": "sig-005",
+          "signal_type": "capability_fit",
+          "source_class": "weak",
+          "source_id": "manual_review",
+          "url": "https://review.synthetic.invalid/example-co/fit"
+        },
+        {
+          "adjusted_value": 0.782418,
+          "age_days": 1,
+          "component": "decisionmaker_access",
+          "content_sha256": "0000000000000000000000000000000000000000000000000000000000000006",
+          "fetched_at": "2026-11-27T00:00:00Z",
+          "raw_value": 1,
+          "reliability": 0.8,
+          "signal_id": "sig-006",
+          "signal_type": "decision_access",
+          "source_class": "weak",
+          "source_id": "manual_review",
+          "url": "https://review.synthetic.invalid/example-co/access"
+        }
+      ],
+      "evidence_count": 6,
+      "exclusion_reason": "Exclude when the company already operates a proven automated reception route.",
+      "next_step": "owner_review_only",
+      "no_contact": true,
+      "pain_score": 34.2,
+      "problem_id": "AFTER_HOURS_ENQUIRY",
+      "readiness_score": 19.56,
+      "row_sha256": "85ce997d92d08582f6211b46bb99f0744e89d7ba9aa5e447b1a9c37ae7119d22",
+      "saleable": true,
+      "scoring_rule": "component = weight * max(adjusted signals); cpi = sum(components)",
+      "solution_id": "front_desk",
+      "solution_label": "Global AI Front Desk",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "business_impact_score": 8.61,
+      "classification": "QUALIFY_FURTHER",
+      "component_scores": {
+        "budget_signals": 8.61,
+        "complaint_frequency": 11.48,
+        "decisionmaker_access": 7.82,
+        "financial_operational_impact": 0.0,
+        "severity": 22.72,
+        "solution_fit": 11.74
+      },
+      "confidence": {
+        "confidence": "high",
+        "distinct_sources": 4,
+        "fresh": true,
+        "max_signal_age_days": 2,
+        "source_ids": [
+          "manual_review",
+          "news_rss",
+          "play",
+          "tender"
+        ],
+        "strong_source_present": true
+      },
+      "contact_authorization": "NOT_GRANTED",
+      "cpi": 62.37,
+      "cpi_version": "CPI-v0.1",
+      "entity_id": "synth-sample-retail",
+      "evidence": [
+        {
+          "adjusted_value": 0.908702,
+          "age_days": 2,
+          "component": "severity",
+          "content_sha256": "0000000000000000000000000000000000000000000000000000000000000007",
+          "fetched_at": "2026-11-27T00:00:00Z",
+          "raw_value": 10,
+          "reliability": 0.95,
+          "signal_id": "sig-007",
+          "signal_type": "complaint",
+          "source_class": "strong",
+          "source_id": "play",
+          "url": "https://reviews.synthetic.invalid/play/sample-retail/recon"
+        },
+        {
+          "adjusted_value": 0.573917,
+          "age_days": 2,
+          "component": "complaint_frequency",
+          "content_sha256": "0000000000000000000000000000000000000000000000000000000000000008",
+          "fetched_at": "2026-11-27T00:00:00Z",
+          "raw_value": 50,
+          "reliability": 0.6,
+          "signal_id": "sig-008",
+          "signal_type": "trend_delta",
+          "source_class": "weak",
+          "source_id": "news_rss",
+          "url": "https://news.synthetic.invalid/sample-retail/recon-mentions"
+        },
+        {
+          "adjusted_value": 0.860876,
+          "age_days": 2,
+          "component": "budget_signals",
+          "content_sha256": "0000000000000000000000000000000000000000000000000000000000000009",
+          "fetched_at": "2026-11-27T00:00:00Z",
+          "raw_value": 2,
+          "reliability": 0.9,
+          "signal_id": "sig-009",
+          "signal_type": "tender",
+          "source_class": "strong",
+          "source_id": "tender",
+          "url": "https://tenders.synthetic.invalid/sample-retail/reconciliation"
+        },
+        {
+          "adjusted_value": 0.782418,
+          "age_days": 1,
+          "component": "solution_fit",
+          "content_sha256": "000000000000000000000000000000000000000000000000000000000000000a",
+          "fetched_at": "2026-11-27T00:00:00Z",
+          "raw_value": 1,
+          "reliability": 0.8,
+          "signal_id": "sig-010",
+          "signal_type": "capability_fit",
+          "source_class": "weak",
+          "source_id": "manual_review",
+          "url": "https://review.synthetic.invalid/sample-retail/fit"
+        },
+        {
+          "adjusted_value": 0.782418,
+          "age_days": 1,
+          "component": "decisionmaker_access",
+          "content_sha256": "000000000000000000000000000000000000000000000000000000000000000b",
+          "fetched_at": "2026-11-27T00:00:00Z",
+          "raw_value": 1,
+          "reliability": 0.8,
+          "signal_id": "sig-011",
+          "signal_type": "decision_access",
+          "source_class": "weak",
+          "source_id": "manual_review",
+          "url": "https://review.synthetic.invalid/sample-retail/access"
+        }
+      ],
+      "evidence_count": 5,
+      "exclusion_reason": "Exclude accounting or tax work outside the synthetic two-file walkthrough scope.",
+      "next_step": "owner_review_only",
+      "no_contact": true,
+      "pain_score": 34.2,
+      "problem_id": "RECON_EXCEPTIONS",
+      "readiness_score": 19.56,
+      "row_sha256": "130e799ff3e4021b2c6cdfb091b288a69d576e628356ffe88eacbafd13e731be",
+      "saleable": true,
+      "scoring_rule": "component = weight * max(adjusted signals); cpi = sum(components)",
+      "solution_id": "recon",
+      "solution_label": "Recon",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "business_impact_score": 0.0,
+      "classification": "NO_FIT",
+      "component_scores": {
+        "budget_signals": 0.0,
+        "complaint_frequency": 9.15,
+        "decisionmaker_access": 0.0,
+        "financial_operational_impact": 0.0,
+        "severity": 16.47,
+        "solution_fit": 0.0
+      },
+      "confidence": {
+        "confidence": "high",
+        "distinct_sources": 2,
+        "fresh": true,
+        "max_signal_age_days": 4,
+        "source_ids": [
+          "gdelt",
+          "play"
+        ],
+        "strong_source_present": true
+      },
+      "contact_authorization": "NOT_GRANTED",
+      "cpi": 25.62,
+      "cpi_version": "CPI-v0.1",
+      "entity_id": "synth-hotel-deliverability",
+      "evidence": [
+        {
+          "adjusted_value": 0.658762,
+          "age_days": 4,
+          "component": "severity",
+          "content_sha256": "0000000000000000000000000000000000000000000000000000000000000013",
+          "fetched_at": "2026-11-27T00:00:00Z",
+          "raw_value": 8,
+          "reliability": 0.9,
+          "signal_id": "sig-019",
+          "signal_type": "complaint",
+          "source_class": "strong",
+          "source_id": "play",
+          "url": "https://reviews.synthetic.invalid/play/hotel/mail"
+        },
+        {
+          "adjusted_value": 0.457474,
+          "age_days": 4,
+          "component": "complaint_frequency",
+          "content_sha256": "0000000000000000000000000000000000000000000000000000000000000014",
+          "fetched_at": "2026-11-27T00:00:00Z",
+          "raw_value": 5,
+          "reliability": 0.5,
+          "signal_id": "sig-020",
+          "signal_type": "news_mention",
+          "source_class": "weak",
+          "source_id": "gdelt",
+          "url": "https://gdelt.synthetic.invalid/hotel/mail-delivery"
+        }
+      ],
+      "evidence_count": 2,
+      "exclusion_reason": "Diagnostic guidance only; no new product is invented from this problem and no sale is proposed.",
+      "next_step": "owner_review_only",
+      "no_contact": true,
+      "pain_score": 25.62,
+      "problem_id": "DELIVERABILITY",
+      "readiness_score": 0.0,
+      "row_sha256": "99b7a8cb2912a6cee3d7ff379708bef2aa48a63c4e6e56bcca26d03aa4ed89f8",
+      "saleable": false,
+      "scoring_rule": "component = weight * max(adjusted signals); cpi = sum(components)",
+      "solution_id": "diagnostic_only",
+      "solution_label": "Educational deliverability diagnosis only",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "business_impact_score": 0.0,
+      "classification": "LOW_PRIORITY",
+      "component_scores": {
+        "budget_signals": 0.0,
+        "complaint_frequency": 2.56,
+        "decisionmaker_access": 0.0,
+        "financial_operational_impact": 0.0,
+        "severity": 0.0,
+        "solution_fit": 0.0
+      },
+      "confidence": {
+        "confidence": "low",
+        "distinct_sources": 1,
+        "fresh": true,
+        "max_signal_age_days": 10,
+        "source_ids": [
+          "trends"
+        ],
+        "strong_source_present": false
+      },
+      "contact_authorization": "NOT_GRANTED",
+      "cpi": 2.56,
+      "cpi_version": "CPI-v0.1",
+      "entity_id": "synth-demo-clinic",
+      "evidence": [
+        {
+          "adjusted_value": 0.128118,
+          "age_days": 10,
+          "component": "complaint_frequency",
+          "content_sha256": "000000000000000000000000000000000000000000000000000000000000000c",
+          "fetched_at": "2026-11-27T00:00:00Z",
+          "raw_value": 20,
+          "reliability": 0.4,
+          "signal_id": "sig-012",
+          "signal_type": "trend_delta",
+          "source_class": "weak",
+          "source_id": "trends",
+          "url": "https://trends.synthetic.invalid/demo-clinic/booking"
+        }
+      ],
+      "evidence_count": 1,
+      "exclusion_reason": "Exclude when no evidence of actual duplication exists, or the fault lies with a third-party channel outside the offered scope.",
+      "next_step": "owner_review_only",
+      "no_contact": true,
+      "pain_score": 2.56,
+      "problem_id": "DUPLICATE_BOOKING",
+      "readiness_score": 0.0,
+      "row_sha256": "c8a5ed6da047b920298f71782f39cd04e59352abc2b4a90d1d06d477e3ce4843",
+      "saleable": true,
+      "scoring_rule": "component = weight * max(adjusted signals); cpi = sum(components)",
+      "solution_id": "front_desk",
+      "solution_label": "Global AI Front Desk",
+      "verification_status": "UNVERIFIED"
+    }
+  ],
+  "seed_sha256": "7aa359548db88f30e3a79f3f68e6597e38478b626f7311dd96a66f74116ff2b9",
+  "source_registry": {
+    "edgar": {
+      "class": "strong",
+      "label": "SEC EDGAR risk factors"
+    },
+    "finance": {
+      "class": "weak",
+      "label": "Google Finance context"
+    },
+    "g2": {
+      "class": "strong",
+      "label": "G2 reviews"
+    },
+    "gdelt": {
+      "class": "weak",
+      "label": "GDELT event volume"
+    },
+    "jobs": {
+      "class": "strong",
+      "label": "Public job postings"
+    },
+    "manual_review": {
+      "class": "weak",
+      "label": "Internal manual review note"
+    },
+    "news_rss": {
+      "class": "weak",
+      "label": "Google News RSS / alert-like trigger"
+    },
+    "play": {
+      "class": "strong",
+      "label": "Google Play reviews"
+    },
+    "similarweb": {
+      "class": "weak",
+      "label": "Similarweb traffic context"
+    },
+    "status_page": {
+      "class": "strong",
+      "label": "Official status/incident page"
+    },
+    "tender": {
+      "class": "strong",
+      "label": "Public tender notices"
+    },
+    "trends": {
+      "class": "weak",
+      "label": "Google Trends relative interest"
+    },
+    "trustpilot": {
+      "class": "strong",
+      "label": "Trustpilot reviews"
+    }
+  },
+  "status": "INTERNAL_PROPOSED_NOT_GLOBALLY_VALIDATED",
+  "subscore_max": {
+    "business_impact_score": 30.0,
+    "pain_score": 45.0,
+    "readiness_score": 25.0
+  },
+  "summary": {
+    "classification_counts": {
+      "HIGH_PRIORITY_REVIEW_ONLY": 1,
+      "LOW_PRIORITY": 1,
+      "MONITOR_VERIFY": 1,
+      "NO_FIT": 1,
+      "QUALIFY_FURTHER": 1
+    },
+    "confidence_counts": {
+      "high": 3,
+      "low": 2
+    },
+    "rows_with_contact_permission": 0,
+    "scored_opportunities": 5,
+    "seed_signals": 20
+  },
+  "taxonomy_sha256": "3d39d6e179792089a3be7454718afab07e4060e90f43f164f60444244287e542",
+  "thresholds": {
+    "capability_fit": 1.0,
+    "complaint": 10.0,
+    "decision_access": 1.0,
+    "finance_context": 5.0,
+    "hiring": 2.0,
+    "news_mention": 5.0,
+    "outage": 3.0,
+    "review_low_rating": 10.0,
+    "risk_factor": 3.0,
+    "status_incident": 3.0,
+    "tender": 2.0,
+    "trend_delta": 50.0
+  },
+  "trends_policy": "Google Trends is relative search interest (0-100), not pain severity; it maps only to complaint_frequency.",
+  "verification_policy": "Every row is UNVERIFIED. No web fetch, receipt, connector, outreach or send exists in this local environment.",
+  "weights": {
+    "budget_signals": 10.0,
+    "complaint_frequency": 20.0,
+    "decisionmaker_access": 10.0,
+    "financial_operational_impact": 20.0,
+    "severity": 25.0,
+    "solution_fit": 15.0
+  }
+}

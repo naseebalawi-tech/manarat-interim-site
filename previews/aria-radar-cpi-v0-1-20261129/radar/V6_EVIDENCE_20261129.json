@@ -1,0 +1,170 @@
+{
+  "artifacts_sha256": {
+    "V6_OUT/opportunities_v6.jsonl": "4b1a2ebfb691d7b2d6bb0330cc904a4e3d371d2ec130794c4e6ef129357449f2",
+    "V6_OUT/radar_v6_digest.json": "f13e5218943b0240979f00e2d355e231c4c0506cbdf7462ed472496d02efb6c4",
+    "V6_OUT/radar_v6_digest.md": "3fa207c228f76302440813d5b7e2c10f530f234cab2736e255a2264adfe72a23",
+    "V6_OUT/scoring_trace.json": "d9247aa037c8504564a3e81267a68d4b0329154df294291eb9a01c9b465ea968",
+    "V6_README.md": "98ca95f984b2e65aaa85584e7471aecc78e6ac8e35d35a99c2799e92087e806b",
+    "build_v6.py": "748c76daa9b1a924c478e230d276379aa63ea01f17b1207e236c5524beadae56",
+    "cpi.py": "e1cd8757558ff1029f49f8fd491a36261f3d4a79760f8461b9853bfe643149f3",
+    "problem_taxonomy.json": "3d39d6e179792089a3be7454718afab07e4060e90f43f164f60444244287e542",
+    "signals_v6_seed.json": "7aa359548db88f30e3a79f3f68e6597e38478b626f7311dd96a66f74116ff2b9",
+    "test_cpi_v6.py": "395e8f84c61a62bf47780cd0d62a2b6b46cb4fbfdbc2ce63deb0388223d41791"
+  },
+  "authority": "Owner chat directive 2026-11-29: \"موافق صديقي اعمل للاخر -مايحتاج تاخذ الاذن-اريد شي احترافي\". Chat-directed local implementation, not an eligible #121 task assignment; no @SONNET-ACK claimed.",
+  "backup": {
+    "ledger_before": "41f8c35b5bcd117697a44049976273be5a3299b801b1a7c09d4328ba5afe0406",
+    "path": "C:\\Users\\nasee\\OneDrive\\Documents\\Default Project\\backups\\CPI_V6_LOCAL_PRE_20261129T110355Z\\MANIFEST.json",
+    "pre_state_copies": {
+      "README.md": {
+        "path": "C:\\Users\\nasee\\OneDrive\\Documents\\Default Project\\backups\\CPI_V6_LOCAL_PRE_20261129T110355Z\\README.md.pre_cpi_v6",
+        "sha256": "5e8de921fe0e2875a041185404acfde51bac67f31afd909a922c06ec857c63ad"
+      },
+      "STATUS.md": {
+        "path": "C:\\Users\\nasee\\OneDrive\\Documents\\Default Project\\backups\\CPI_V6_LOCAL_PRE_20261129T110355Z\\STATUS.md.pre_cpi_v6",
+        "sha256": "00d4d591525719bd38a2088fb6899d46cc1be28181ff8334fbc8434a91e32d29"
+      }
+    },
+    "rollback": "Delete all additive CPI-v0.1 files listed in artifacts_sha256 and V6_TEST_OUTPUT.txt; restore radar/README.md and radar/STATUS.md from their .pre_cpi_v6 copies in the backup folder; restore ROOTFIX_V1_CHANGE_LEDGER.md from backups/CPI_V6_LOCAL_PRE_20261129T110355Z/ROOTFIX_V1_CHANGE_LEDGER.md. No other file was modified.",
+    "sha256": "ca6b3a90bc82619e44a427d153d5f06b161a1df91be13c267c4cb871f41d06d8"
+  },
+  "classifications": [
+    {
+      "classification": "MONITOR_VERIFY",
+      "confidence": "low",
+      "contact_authorization": "NOT_GRANTED",
+      "cpi": 83.13,
+      "entity_id": "synth-downgrade-case",
+      "no_contact": true,
+      "problem_id": "AFTER_HOURS_ENQUIRY",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "classification": "HIGH_PRIORITY_REVIEW_ONLY",
+      "confidence": "high",
+      "contact_authorization": "NOT_GRANTED",
+      "cpi": 80.54,
+      "entity_id": "synth-example-co",
+      "no_contact": true,
+      "problem_id": "AFTER_HOURS_ENQUIRY",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "classification": "QUALIFY_FURTHER",
+      "confidence": "high",
+      "contact_authorization": "NOT_GRANTED",
+      "cpi": 62.37,
+      "entity_id": "synth-sample-retail",
+      "no_contact": true,
+      "problem_id": "RECON_EXCEPTIONS",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "classification": "NO_FIT",
+      "confidence": "high",
+      "contact_authorization": "NOT_GRANTED",
+      "cpi": 25.62,
+      "entity_id": "synth-hotel-deliverability",
+      "no_contact": true,
+      "problem_id": "DELIVERABILITY",
+      "verification_status": "UNVERIFIED"
+    },
+    {
+      "classification": "LOW_PRIORITY",
+      "confidence": "low",
+      "contact_authorization": "NOT_GRANTED",
+      "cpi": 2.56,
+      "entity_id": "synth-demo-clinic",
+      "no_contact": true,
+      "problem_id": "DUPLICATE_BOOKING",
+      "verification_status": "UNVERIFIED"
+    }
+  ],
+  "created_at": "2026-11-29T11:12:35Z",
+  "independent_quality_review": {
+    "agent": "independent general-purpose reviewer (read-only; no files modified)",
+    "findings": [
+      "[OK] Trends is restricted to trend_delta and can no longer reach severity or financial impact.",
+      "[OK] All 20 seed URLs use synthetic .invalid hosts.",
+      "[OK] Non-string IDs, negatives, NaN/Infinity, bad timestamps, unknown problem_id and unresolved taxonomy reject cleanly; no uncaught TypeError.",
+      "[OK] build_v6.main catches TypeError and output OSError with exit code 2.",
+      "[OK] 26 tests pass; V6_OUT byte-matches a fresh rebuild and is LF-only.",
+      "[OK] No BLOCKER remains; the sole remaining IMPORTANT documentation gap is closed by this evidence file."
+    ],
+    "round_1_findings": [
+      "Trends could be paired with complaint and mapped to severity; fixed by SOURCE_SIGNAL_TYPES source/type compatibility enforcement.",
+      "Five seed URLs used real hosts; replaced with synthetic .invalid URLs.",
+      "Non-string IDs/URLs and uncaught TypeError gaps; fixed with strict string checks and CLI TypeError catch.",
+      "NaN/Infinity accepted; fixed with math.isfinite checks.",
+      "Referenced evidence file did not exist; this file now supplies it.",
+      "Recommended hardening applied: real calendar timestamp parsing, taxonomy solution resolution, and nine added regression tests."
+    ],
+    "round_1_verdict": "CHANGES_REQUIRED",
+    "round_2_verdict": "APPROVED_AFTER_FIXES",
+    "status": "COMPLETED_TWO_ROUNDS",
+    "verdict": "APPROVED_AS_IS_AFTER_EVIDENCE_FILE_CREATED"
+  },
+  "ledger_before_sha256": "41f8c35b5bcd117697a44049976273be5a3299b801b1a7c09d4328ba5afe0406",
+  "live_page_check": {
+    "http_status": 200,
+    "sha256": "c18fc1c712dc9383ac29f9d26051ca6b3e2cdcb593dddc30ee13b32a5651a0c0",
+    "unchanged": true,
+    "url": "https://naseebalawi-tech.github.io/manarat-interim-site/offers.html"
+  },
+  "modified_existing_docs_sha256": {
+    "README.md": "eaef6876c62194e8ab373b0f00ea0af0414bbb21f8f755a926fbc4ff22be2c67",
+    "STATUS.md": "00a926461fcfef2421120857b9a831903015cfe6fec09caf2a796fa97aa59e1c"
+  },
+  "no_ack_reason": "No #121 task was executed in this chat-directed work; ACK rule applies only to executed eligible #121 tasks.",
+  "project": "RELEASE-FIVE-20261128 / Global Opportunity Radar / CPI-v0.1",
+  "remote_refs_check": {
+    "changed": false,
+    "main": "03b3dc1fb8e63abf3200a7d44db32969b9cd9ec8",
+    "preview/aria-offers-booking-20261129": "f4d89d3253195077fd4352a328405e7995f81bf0",
+    "repository": "naseebalawi-tech/manarat-interim-site"
+  },
+  "scope": "Additive local-only scoring layer, tests, documentation and evidence, plus two small pointer sections appended to the existing radar README.md and STATUS.md. No remote mutation, no send, no publish.",
+  "seed_url_hosts": [
+    "filings.synthetic.invalid",
+    "gdelt.synthetic.invalid",
+    "jobs.synthetic.invalid",
+    "news.synthetic.invalid",
+    "review.synthetic.invalid",
+    "reviews.synthetic.invalid",
+    "tenders.synthetic.invalid",
+    "trends.synthetic.invalid"
+  ],
+  "status": "LOCAL_READY_ONLY / NOT_LIVE / NO_CONTACT",
+  "summary_from_digest": {
+    "classification_counts": {
+      "HIGH_PRIORITY_REVIEW_ONLY": 1,
+      "LOW_PRIORITY": 1,
+      "MONITOR_VERIFY": 1,
+      "NO_FIT": 1,
+      "QUALIFY_FURTHER": 1
+    },
+    "confidence_counts": {
+      "high": 3,
+      "low": 2
+    },
+    "rows_with_contact_permission": 0,
+    "scored_opportunities": 5,
+    "seed_signals": 20
+  },
+  "test_output_sha256": "0298184e2ec2efdeff683f3ce2530c18141f8f9fb685225534c9e1b46decc719",
+  "tests": [
+    {
+      "pattern": "test_radar_cli.py",
+      "result_line": "Ran 8 tests in 1.411s",
+      "returncode": 0,
+      "verdict": "OK"
+    },
+    {
+      "pattern": "test_cpi_v6.py",
+      "result_line": "Ran 26 tests in 0.563s",
+      "returncode": 0,
+      "verdict": "OK"
+    }
+  ],
+  "verdict": "CPI_V6_LOCAL_READY / NO_NETWORK_NO_SEND / NO_CLIENT_CONTACT / NO_PUBLISH / NO_DNS_MAIL_ADS_BILLING_PROVIDER_CHANGE / NO_SPEND / LIVE_PAGE_UNCHANGED / ARIA_APPROVAL_STILL_PENDING_FOR_PREVIEW"
+}

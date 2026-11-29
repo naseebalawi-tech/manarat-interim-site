@@ -1,0 +1,60 @@
+{
+  "cpi_version": "CPI-v0.1",
+  "status": "INTERNAL_PROPOSED_NOT_GLOBALLY_VALIDATED",
+  "policy": {
+    "contact_authorization": "NOT_GRANTED",
+    "outreach": "NOT_SENT",
+    "rule": "A CPI score is a review signal, never permission to contact. Only an explicit owner decision after human review may open a conversation.",
+    "trends_rule": "Google Trends is relative search interest (0-100) and is mapped only to complaint_frequency; it never counts as severity or financial impact."
+  },
+  "solutions": {
+    "front_desk": {
+      "label_en": "Global AI Front Desk",
+      "label_ar": "الاستقبال الذكي العالمي",
+      "offer_reference": "ARIA-approved offers.html: USD 990 setup + USD 199 per month",
+      "status": "approved_product"
+    },
+    "recon": {
+      "label_en": "Recon",
+      "label_ar": "التسوية والمطابقة",
+      "offer_reference": "ARIA-approved offers.html: request a quote on a synthetic two-file walkthrough",
+      "status": "approved_product"
+    },
+    "diagnostic_only": {
+      "label_en": "Educational deliverability diagnosis only",
+      "label_ar": "تشخيص تعليمي قابل للتسليم فقط",
+      "offer_reference": "none",
+      "status": "diagnostic_only_not_a_product"
+    }
+  },
+  "problems": {
+    "AFTER_HOURS_ENQUIRY": {
+      "description_ar": "طلبات معاينة أو حجز تصل خارج ساعات الدوام ولا يتم الرد عليها",
+      "description_en": "Viewing or booking enquiries arriving outside staffed hours with no answer",
+      "solution_id": "front_desk",
+      "saleable": true,
+      "exclusion_reason": "Exclude when the company already operates a proven automated reception route."
+    },
+    "DUPLICATE_BOOKING": {
+      "description_ar": "حجز مكرر لنفس الفتحة بسبب غياب معرّف طلب وحاجز فتحة",
+      "description_en": "Duplicate bookings for the same slot due to missing request ID and slot guard",
+      "solution_id": "front_desk",
+      "saleable": true,
+      "exclusion_reason": "Exclude when no evidence of actual duplication exists, or the fault lies with a third-party channel outside the offered scope."
+    },
+    "RECON_EXCEPTIONS": {
+      "description_ar": "معاملات غير مطابقة ومراجعة يدوية لملفات PDF",
+      "description_en": "Unreconciled transactions and manual PDF review",
+      "solution_id": "recon",
+      "saleable": true,
+      "exclusion_reason": "Exclude accounting or tax work outside the synthetic two-file walkthrough scope."
+    },
+    "DELIVERABILITY": {
+      "description_ar": "مشكلات SPF أو DKIM أو DMARC في إرسال البريد",
+      "description_en": "SPF / DKIM / DMARC mail deliverability problems",
+      "solution_id": "diagnostic_only",
+      "saleable": false,
+      "exclusion_reason": "Diagnostic guidance only; no new product is invented from this problem and no sale is proposed."
+    }
+  }
+}

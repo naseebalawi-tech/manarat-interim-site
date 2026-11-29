@@ -1,0 +1,48 @@
+$ python -m unittest discover -s . -p test_radar_cli.py -v
+
+test_bare_domain_is_rejected_as_source_url (test_radar_cli.RadarCliTests.test_bare_domain_is_rejected_as_source_url) ... ok
+test_dedupe_is_deterministic_under_row_reordering (test_radar_cli.RadarCliTests.test_dedupe_is_deterministic_under_row_reordering) ... ok
+test_markdown_digest_contains_rows_and_honesty_notice (test_radar_cli.RadarCliTests.test_markdown_digest_contains_rows_and_honesty_notice) ... ok
+test_out_dir_writes_json_and_markdown_files (test_radar_cli.RadarCliTests.test_out_dir_writes_json_and_markdown_files) ... ok
+test_priority_order_and_id_tie_break (test_radar_cli.RadarCliTests.test_priority_order_and_id_tie_break) ... ok
+test_shipped_seed_emits_all_mandatory_fields (test_radar_cli.RadarCliTests.test_shipped_seed_emits_all_mandatory_fields) ... ok
+test_unknown_source_comment_is_rejected (test_radar_cli.RadarCliTests.test_unknown_source_comment_is_rejected) ... ok
+test_verified_status_is_always_forced_to_unverified (test_radar_cli.RadarCliTests.test_verified_status_is_always_forced_to_unverified) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.411s
+
+OK
+$ python -m unittest discover -s . -p test_cpi_v6.py -v
+
+test_cli_outputs_are_byte_identical_on_rerun (test_cpi_v6.BuildV6CliTests.test_cli_outputs_are_byte_identical_on_rerun) ... ok
+test_source_modules_contain_no_network_or_send_capability (test_cpi_v6.BuildV6CliTests.test_source_modules_contain_no_network_or_send_capability) ... ok
+test_bare_domain_is_rejected_as_signal_url (test_cpi_v6.CpiModuleTests.test_bare_domain_is_rejected_as_signal_url) ... ok
+test_classification_boundaries (test_cpi_v6.CpiModuleTests.test_classification_boundaries) ... ok
+test_component_uses_max_not_sum (test_cpi_v6.CpiModuleTests.test_component_uses_max_not_sum) ... ok
+test_confidence_rules_are_enforced (test_cpi_v6.CpiModuleTests.test_confidence_rules_are_enforced) ... ok
+test_duplicate_signal_id_is_rejected (test_cpi_v6.CpiModuleTests.test_duplicate_signal_id_is_rejected) ... ok
+test_freshness_floor_and_decay (test_cpi_v6.CpiModuleTests.test_freshness_floor_and_decay) ... ok
+test_high_score_low_confidence_is_downgraded (test_cpi_v6.CpiModuleTests.test_high_score_low_confidence_is_downgraded) ... ok
+test_impossible_calendar_timestamp_is_rejected (test_cpi_v6.CpiModuleTests.test_impossible_calendar_timestamp_is_rejected) ... ok
+test_invalid_reliability_is_rejected (test_cpi_v6.CpiModuleTests.test_invalid_reliability_is_rejected) ... ok
+test_missing_receipt_fields_are_rejected (test_cpi_v6.CpiModuleTests.test_missing_receipt_fields_are_rejected) ... ok
+test_negative_numeric_values_are_rejected (test_cpi_v6.CpiModuleTests.test_negative_numeric_values_are_rejected) ... ok
+test_no_fit_for_non_saleable_problem (test_cpi_v6.CpiModuleTests.test_no_fit_for_non_saleable_problem) ... ok
+test_non_finite_numbers_are_rejected (test_cpi_v6.CpiModuleTests.test_non_finite_numbers_are_rejected) ... ok
+test_non_string_ids_and_urls_are_rejected (test_cpi_v6.CpiModuleTests.test_non_string_ids_and_urls_are_rejected) ... ok
+test_row_hash_is_stable_and_covers_evidence (test_cpi_v6.CpiModuleTests.test_row_hash_is_stable_and_covers_evidence) ... ok
+test_score_can_never_grant_contact_or_verification (test_cpi_v6.CpiModuleTests.test_score_can_never_grant_contact_or_verification) ... ok
+test_score_is_identical_when_signals_are_reordered (test_cpi_v6.CpiModuleTests.test_score_is_identical_when_signals_are_reordered) ... ok
+test_source_type_compatibility_is_enforced (test_cpi_v6.CpiModuleTests.test_source_type_compatibility_is_enforced) ... ok
+test_taxonomy_requires_resolvable_solution (test_cpi_v6.CpiModuleTests.test_taxonomy_requires_resolvable_solution) ... ok
+test_trends_never_counts_as_severity (test_cpi_v6.CpiModuleTests.test_trends_never_counts_as_severity) ... ok
+test_two_distinct_weak_sources_give_medium_confidence (test_cpi_v6.CpiModuleTests.test_two_distinct_weak_sources_give_medium_confidence) ... ok
+test_unknown_problem_id_is_rejected (test_cpi_v6.CpiModuleTests.test_unknown_problem_id_is_rejected) ... ok
+test_unknown_source_or_signal_type_is_rejected (test_cpi_v6.CpiModuleTests.test_unknown_source_or_signal_type_is_rejected) ... ok
+test_weights_and_subscore_maxima_sum_to_100 (test_cpi_v6.CpiModuleTests.test_weights_and_subscore_maxima_sum_to_100) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.563s
+
+OK
