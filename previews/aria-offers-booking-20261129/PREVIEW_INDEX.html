@@ -11,10 +11,12 @@ body { margin:0; padding:1rem; }
 .banner { background:#fff; border:1px solid #d4e3f1; border-radius:.7rem; padding:.8rem 1rem; margin-bottom:1rem; }
 .banner strong { color:#075bab; }
 nav a { display:inline-block; margin:.2rem .8rem .2rem 0; color:#075bab; }
-.pair { display:grid; gap:1rem; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; }
-.pair figure { margin:0; background:#fff; border:1px solid #d4e3f1; border-radius:.7rem; padding:.5rem; }
+.pair { display:grid; gap:1rem; grid-template-columns:max-content max-content; align-items:start; overflow-x:auto; }
+.pair figure { margin:0; width:max-content; background:#fff; border:1px solid #d4e3f1; border-radius:.7rem; padding:.5rem; }
 .pair figcaption { font-weight:650; padding:.3rem .4rem .6rem; }
-iframe { display:block; width:100%; border:1px solid #c6d7e8; background:#fff; }
+iframe { display:block; border:1px solid #c6d7e8; background:#fff; }
+iframe.desktop-frame { width:1200px; height:1700px; }
+iframe.mobile-frame { width:390px; height:1900px; }
 @media (max-width: 60rem) { .pair { grid-template-columns:1fr; } }
 </style>
 </head>
